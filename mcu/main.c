@@ -10,6 +10,7 @@ void main(void)
 		
 		LED = 0;
 		delay();
+		delay();
 
 		LED = 1;
 		delay();
