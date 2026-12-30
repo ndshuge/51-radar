@@ -1,13 +1,17 @@
+#include "delay.h"
 #include <REG52.H>
 
 sbit LED = P2^0;
 
 void main(void)
 {
-	LED = 0;
-	
 	while(1)
 	{
+		
+		LED = 0;
+		delay();
 
+		LED = 1;
+		delay();
 	}
 }
