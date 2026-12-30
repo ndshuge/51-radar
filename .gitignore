@@ -1,0 +1,36 @@
+# Keil build / local settings
+Objects/
+Listings/
+*.obj
+*.omf
+*.lst
+*.m51
+*.hex
+*.map
+*.uvopt
+*.uvoptx
+*.uvguix*
+*.bak
+*.exe
+*.log
+*.bin
+# Python / frontend
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+build/
+# Local and private
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+credentials.json
+secrets.json
+.vscode/
+.idea/
+Thumbs.db
