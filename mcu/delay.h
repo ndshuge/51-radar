@@ -2,5 +2,6 @@
 #define DELAY_H
 
 void delay(void);
+void Delay20us(void);
 
 #endif

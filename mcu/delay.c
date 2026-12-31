@@ -1,3 +1,4 @@
+#include <intrins.h>
 #include "delay.h"
 
 void delay(void)
@@ -12,3 +13,5 @@ void delay(void)
         }
     }
 }
+
+void Deylay20us(void)
