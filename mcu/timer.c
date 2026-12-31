@@ -1,6 +1,7 @@
 #include <REG52.H>
 #include "timer.h"
-#include "led.h"
+
+stastic volatile unsigned long millis = 0;
 
 void Timer0_Init(void)
 {
@@ -16,16 +17,20 @@ void Timer0_Init(void)
 }
 void Timer0_ISR(void) interrupt 1
 {
-    static unsigned int count = 0;
-
     TH0 = 0xFC;
     TL0 = 0x18;
 
-    count++;
+    millis++;
+}
 
-    if(count >= 500)
-    {
-        count = 0;
-        LED_Toggle();
-    }
+unsigned long Timer0_GetMillis(void)
+{
+    unsigned long temp;
+    bit oldEA;
+    EA = 0;
+    EA = 0;
+    temp = millis;
+    EA = oldEA;
+
+    return temp;
 }
