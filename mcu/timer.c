@@ -8,7 +8,7 @@ void Timer0_Init(void)
     TMOD = 0x01;
 
     TH0 = 0xFC;
-    TL0 = 0x18;
+    TL0 = 0x66;
 
     TF0 = 0;
     ET0 = 1;
@@ -18,7 +18,7 @@ void Timer0_Init(void)
 void Timer0_ISR(void) interrupt 1
 {
     TH0 = 0xFC;
-    TL0 = 0x18;
+    TL0 = 0x66;
 
     millis++;
 }
