@@ -10,6 +10,8 @@ void Timer0_Init(void)
     TL0 = 0x18;
 
     TF0 = 0;
+    ET0 = 1;
+    EA = 1;
     TR0 = 1;
 
     while(TF0 == 0)
