@@ -10,7 +10,7 @@ void Ultrasonic_Init(void)
     TRIG = 0;
     ECHO = 1;
 
-    TOMD = (TOMD & 0x0F | 0x10)
+    TMOD = (TMOD & 0x0F) | 0x10;
 
     TR1 = 0;
     TF1 = 0;
@@ -32,9 +32,18 @@ unsigned int Ultrasonic_GetDistance(void)
     unsigned int distance;
 
     if(ECHO == 1)
-    return 0;
+        return 0;
 
     TRIG = 1;
     Delay20us();
+    TRIG = 0;
 
+    Timer1_Start();
+
+    while(ECHO == 0 && TF1 == 0);
+
+    if(TF1 ==1)
+    {
+        
+    }
 }
