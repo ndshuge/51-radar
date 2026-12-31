@@ -15,3 +15,11 @@ void delay(void)
 }
 
 void Deylay20us(void)
+{
+    unsigned char i;
+
+    for(i = 0; i < 20; i++)
+    {
+        _nop_();
+    }
+}
