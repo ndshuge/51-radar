@@ -20,8 +20,21 @@ void Ultrasonic_Init(void)
 static void Timer1_Start(void)
 {
     TR1 = 0;
-    TH1 = 0
-    
+    TH1 = 0;
+    TL1 = 0;
+    TF1 = 0;
+    TR1 = 1;
 }
 
-void Ultrasonic_GetDistance(void)
+unsigned int Ultrasonic_GetDistance(void)
+{
+    unsigned int ticks;
+    unsigned int distance;
+
+    if(ECHO == 1)
+    return 0;
+
+    TRIG = 1;
+    Delay20us();
+
+}
