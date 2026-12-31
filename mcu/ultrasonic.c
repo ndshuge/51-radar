@@ -16,3 +16,12 @@ void Ultrasonic_Init(void)
     TF1 = 0;
     ET1 = 0;
 }
+
+static void Timer1_Start(void)
+{
+    TR1 = 0;
+    TH1 = 0
+    
+}
+
+void Ultrasonic_GetDistance(void)
