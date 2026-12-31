@@ -13,12 +13,19 @@ void Timer0_Init(void)
     ET0 = 1;
     EA = 1;
     TR0 = 1;
+}
+void Timer0_ISR(void) interrupt 1
+{
+    static unsigned int count = 0;
 
-    while(TF0 == 0)
+    TH0 = 0xFC;
+    TL0 = 0x18;
+
+    count++;
+
+    if(count >= 500)
     {
-
+        count = 0;
+        LED_Toggle();
     }
-
-    TR0 = 0;
-    TF0 = 0;
 }
