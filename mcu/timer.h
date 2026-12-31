@@ -2,6 +2,6 @@
 #define TIMER_H
 
 void Timer0_Init(void);
-unsigned long Time0_GetMillis(void);
+unsigned long Timer0_GetMillis(void);
 
 #endif

@@ -1,7 +1,7 @@
 #include <REG52.H>
 #include "timer.h"
 
-stastic volatile unsigned long millis = 0;
+static volatile unsigned long millis = 0;
 
 void Timer0_Init(void)
 {
@@ -27,7 +27,7 @@ unsigned long Timer0_GetMillis(void)
 {
     unsigned long temp;
     bit oldEA;
-    EA = 0;
+    oldEA = EA;
     EA = 0;
     temp = millis;
     EA = oldEA;
