@@ -14,7 +14,7 @@ void delay(void)
     }
 }
 
-void Deylay20us(void)
+void Delay20us(void)
 {
     unsigned char i;
 

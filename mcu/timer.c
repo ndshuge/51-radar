@@ -5,7 +5,7 @@ static volatile unsigned long millis = 0;
 
 void Timer0_Init(void)
 {
-    TMOD = (TOMD & 0xF0) | 0x01;
+    TMOD = (TMOD & 0xF0) | 0x01;
 
     TH0 = 0xFC;
     TL0 = 0x66;

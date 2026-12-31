@@ -42,8 +42,27 @@ unsigned int Ultrasonic_GetDistance(void)
 
     while(ECHO == 0 && TF1 == 0);
 
-    if(TF1 ==1)
+    if(TF1 == 1)
     {
-        
+        TR1 = 0;
+        return 0;
     }
+
+    Timer1_Start();
+
+    while(ECHO == 1 && TF1 == 0);
+
+    TR1 = 0;
+
+    if(TF1 == 1)
+        return 0;
+    
+        ticks = (unsigned int)TH1 * 256 + TL1;
+
+        distance = ticks * 186UL / 10000UL;
+
+        if(distance < 2 || distance > 400)
+            return 0;
+
+            return distance;
 }
